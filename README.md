@@ -1,49 +1,114 @@
-### Hi, I'm Ruth 👋
+<!-- Generated from templates/README.md.j2 and data/projects.toml by scripts/generate_readme.py. Edit those, not this file. -->
 
-**SAP BTP & Business AI Solution Architect** · Technical Lead · Belo Horizonte, Brazil (UTC-3)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
+  <img alt="Ruth Keglevich: software architect and independent researcher" src="assets/banner-light.svg" width="100%">
+</picture>
 
-I design and build enterprise extensions and integrations, and I bring AI agents into ERP processes in a way that can be measured and trusted.
-I have 18+ years in SAP and 20+ years in software development, and I work from pre-sales to delivery.
+# Hi, I'm Ruth
 
-**What I work on**
+**Software Architect · Independent Researcher · SAP BTP & Business AI Solution Architect**
 
-- **SAP BTP and Clean Core:** SAP CAP, SAPUI5/Fiori, ABAP Cloud (RAP), SAP Integration Suite, SAP HANA Cloud
-- **AI agents for enterprise systems:** MCP servers, agent harnesses, Spec-Driven Development, SAP AI Core / Generative AI Hub
-- **Evals and observability:** golden sets, regression baselines and production metrics for LLM features
-- **Integration and customization:** for SAP and other ERPs
+Computer Vision · Machine Learning · AI Agents · Software Engineering
 
-**Featured projects**
+Belo Horizonte, Brazil (UTC-3)
 
-| Project | What it is |
+I'm a software architect and independent researcher with over 20 years of experience in software development, including 18+ years in the SAP ecosystem. My interests span computer vision, machine learning, artificial intelligence, software architecture, and the application of AI to complex systems.
+
+Over the past two decades, my code and projects have been distributed across private and corporate repositories, as well as multiple GitHub accounts. I'm now gradually consolidating my research, personal projects, and open-source work here.
+
+[Personal Portfolio](https://ruthkb.github.io/ruthkb-minimal/) · [Research](https://ruthkb.github.io/ruthkb-minimal/pt/research/) · [Professional Work](https://ruthkb.github.io/ruthkb-minimal/pt/work/) · [LinkedIn](https://www.linkedin.com/in/ruth-keglevich-14004622)
+
+## Research & Experiments
+
+My research interests include computer vision, action recognition, machine learning, network analysis, and artificial intelligence.
+
+Part of my current work involves recovering, reproducing, and modernizing academic research originally initiated at the Federal University of Minas Gerais (UFMG), comparing the original methodologies with contemporary computational approaches.
+
+I'm particularly interested in experimental evaluation, reproducibility, and understanding not only whether newer approaches perform better, but also why, under which conditions, and with what trade-offs.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://ruthkb.github.io/ruthkb-minimal/research/pet-action-recognition/"><img src="assets/research/pet-recognition.gif" alt="The recovered 2013 code replaying its decisions on a cat video: true action next to the predicted one" width="100%"></a>
+      <br><b><a href="https://github.com/ruthkb/pet-action-recognition">Action recognition in pets</a></b> <sub>· 2013</sub>
+      <br><sub><b>then</b> 54% · 2013 code &nbsp;→&nbsp; <b>now</b> 78% · SigLIP 2 zero-shot <i>(same clips)</i></sub>
+      <br><sub><a href="https://github.com/ruthkb/pet-action-recognition">Code</a> · <a href="https://ruthkb.github.io/ruthkb-minimal/research/pet-action-recognition/">Project page</a> · C++ · updated Dec 2026</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://ruthkb.github.io/ruthkb-minimal/research/libras-action-recognition/"><img src="assets/research/libras-comparison.gif" alt="Side by side: the 2015 prototype tracking hand trajectories, and the 2026 pipeline reading hand landmarks" width="100%"></a>
+      <br><b><a href="https://github.com/ruthkb/libras-action-recognition">Translating Brazilian Sign Language</a></b> <sub>· 2015</sub>
+      <br><sub><b>then</b> 89.2% · 2015 as published &nbsp;→&nbsp; <b>now</b> 94.8% · landmarks + GRU <i>(try it on your webcam)</i></sub>
+      <br><sub><a href="https://github.com/ruthkb/libras-action-recognition">Code</a> · <a href="https://ruthkb.github.io/ruthkb-minimal/research/libras-action-recognition/">Project page</a> · <a href="https://ruthkb.github.io/ruthkb-minimal/research/libras-action-recognition/live/">Live demo</a> · Python · updated Dec 2026</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://ruthkb.github.io/ruthkb-minimal/research/slashdot-zoo-signs/"><img src="assets/research/signed-network.svg" alt="A neighbourhood of the Slashdot Zoo signed network drawing itself: friend links in teal, foe links dashed in amber" width="100%"></a>
+      <br><b><a href="https://github.com/ruthkb/slashdot-zoo-signs">Friend or foe in a social network</a></b> <sub>· 2014</sub>
+      <br><sub><b>then</b> AUC 0.72 · 2014 models &nbsp;→&nbsp; <b>now</b> AUC 0.918 · triads + signed GCN <i>(foe links, same split)</i></sub>
+      <br><sub><a href="https://github.com/ruthkb/slashdot-zoo-signs">Code</a> · <a href="https://ruthkb.github.io/ruthkb-minimal/research/slashdot-zoo-signs/">Project page</a> · Python · updated Dec 2026</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://ruthkb.github.io/ruthkb-minimal/research/art-movement-recognition/"><img src="assets/research/art-history.gif" alt="The 2015 scatterplot of painting thumbnails, then the streamgraph of colour through art history drawing in" width="100%"></a>
+      <br><b><a href="https://github.com/ruthkb/art-movement-recognition">Colour and style in art history</a></b> <sub>· 2015</sub>
+      <br><sub><b>then</b> 37.4% · 2015 method &nbsp;→&nbsp; <b>now</b> 78.9% · SigLIP 2 probe <i>(same 18-movement split)</i></sub>
+      <br><sub><a href="https://github.com/ruthkb/art-movement-recognition">Code</a> · <a href="https://ruthkb.github.io/ruthkb-minimal/research/art-movement-recognition/">Project page</a> · <a href="https://ruthkb.github.io/ruthkb-minimal/research/art-movement-recognition/colour/streamgraph-2015/">Interactive chart</a> · Python · updated Dec 2026</sub>
+    </td>
+  </tr>
+</table>
+
+| Project | Research focus |
 |---|---|
-| [sap-cap-agent-harness](https://github.com/ruthkb/sap-cap-agent-harness) | Rules, skills and a spec-driven workflow that make coding agents productive on SAP CAP + SAPUI5 projects |
-| [mcp-sap-odata](https://github.com/ruthkb/mcp-sap-odata) | A minimal, secure-by-default MCP server that lets AI agents explore and query SAP OData V2/V4 services |
-| [sap-ai-evals-starter](https://github.com/ruthkb/sap-ai-evals-starter) | A starter kit for evaluating AI that fills SAP document fields from free text, with offline CI mode and baselines |
-| [sap-notes-api](https://github.com/ruthkb/sap-notes-api) | A REST API for SAP Notes content, attachments and prerequisite trees, built to feed agents that implement SAP Notes |
+| [pet-action-recognition](https://github.com/ruthkb/pet-action-recognition) | Domestic animal action recognition: classical spatiotemporal feature extraction with SURF (2013) vs. modern zero-shot vision-language models. |
+| [libras-action-recognition](https://github.com/ruthkb/libras-action-recognition) | Brazilian Sign Language recognition, based on my 2015 UFMG thesis: hand trajectories and SVM vs. MediaPipe landmarks and temporal modeling. |
+| [slashdot-zoo-signs](https://github.com/ruthkb/slashdot-zoo-signs) | Relationship prediction in signed social networks: sequence alignment and classical classifiers (2014) vs. balance-theory triads and signed graph neural networks. |
+| [art-movement-recognition](https://github.com/ruthkb/art-movement-recognition) | Art movement classification and colour through art history: colour and texture descriptors with an SVM ensemble (2015) vs. a SigLIP 2 linear probe, plus the 2015 colour streamgraph. |
 
-Most of my day-to-day work lives in private company repositories, so the public projects here are generic tools written from scratch.
+[Explore research, methodology, results, and interactive demonstrations](https://ruthkb.github.io/ruthkb-minimal/pt/research/)
 
-**Research, then and now**
+## Open-Source Tools & Engineering
 
-I lost my university code when a computer was formatted. These repos rebuild it and compare the original method with today's tools, on the same data.
+I develop tools, frameworks, and experimental architectures to improve software engineering workflows and enable reliable AI integration with enterprise systems.
 
-| Project | Then → now |
+My current focus includes agent harnesses, Model Context Protocol (MCP), spec-driven development, AI evaluation, observability, and ERP integration.
+
+| Project | Description |
 |---|---|
-| [pet-action-recognition](https://github.com/ruthkb/pet-action-recognition) | My 2013 code (space-time blocks + SURF), recovered from an old email and ported to OpenCV 4, vs. zero-shot vision-language models |
-| [libras-action-recognition](https://github.com/ruthkb/libras-action-recognition) | My 2015 Brazilian Sign Language translator (UFMG thesis): hand trajectories + SVM vs. MediaPipe landmarks + a temporal model |
-| [slashdot-zoo-signs](https://github.com/ruthkb/slashdot-zoo-signs) | Friend or foe in a signed social network (2014): sequence alignment and classic classifiers vs. balance-theory triads and a signed GCN |
+| [sap-cap-agent-harness](https://github.com/ruthkb/sap-cap-agent-harness) | Domain-specific rules, skills, and spec-driven workflows for AI-assisted SAP CAP and SAPUI5 development. |
+| [mcp-sap-odata](https://github.com/ruthkb/mcp-sap-odata) | A minimal, secure-by-default MCP server that enables AI agents to explore and query SAP OData V2/V4 services. |
+| [sap-ai-evals-starter](https://github.com/ruthkb/sap-ai-evals-starter) | An evaluation framework for AI-powered SAP document field extraction, including regression baselines and offline CI execution. |
+| [sap-notes-api](https://github.com/ruthkb/sap-notes-api) | A REST API providing SAP Notes content, attachments, and prerequisite trees to support AI-assisted SAP Note implementation. |
 
-**Talks, awards and writing**
+Most of my enterprise development takes place in private corporate repositories. The tools published here are independently developed, reusable implementations designed for broader application.
 
-- Speaker at SAP BTP Experience 2025: *Unlock SAP S/4HANA Cloud extensibility with SAP Build* and *Artificial Intelligence that creates real-world results*
-- Winner of the SAP Hack2Build, 2024
-- Paper: [Action Recognition Applied to Monitor Domestic Animals](https://homepages.dcc.ufmg.br/~william/papers/paper_2013_WVC_action.pdf) (Workshop de Visão Computacional, 2013)
+## Professional Background
 
-**Certifications**
+I design and deliver enterprise software architectures, extensions, integrations, and AI-powered solutions, combining hands-on engineering with technical leadership, from pre-sales to production delivery.
+
+**Core areas:**
+
+- **Software Architecture:** distributed systems, enterprise integration, scalable applications, and API design.
+- **Applied AI:** agent orchestration, MCP, agent harnesses, spec-driven development, and AI-powered business processes.
+- **AI Evaluation & Observability:** golden datasets, regression baselines, accuracy metrics, and production monitoring.
+- **SAP BTP & Clean Core:** SAP CAP, SAPUI5/Fiori, ABAP Cloud (RAP), SAP Integration Suite, SAP HANA Cloud, SAP AI Core, and Generative AI Hub.
+
+## Publications, Talks & Awards
+
+- **2013 — Research Paper:** [Action Recognition Applied to Monitor Domestic Animals](https://homepages.dcc.ufmg.br/~william/papers/paper_2013_WVC_action.pdf), Workshop de Visão Computacional.
+- **2024 — Winner:** SAP Hack2Build.
+- **2025 — Speaker:** SAP BTP Experience.
+  - *Unlock SAP S/4HANA Cloud extensibility with SAP Build*
+  - *Artificial Intelligence that creates real-world results*
+
+## Certifications
 
 - SAP Certified Associate – SAP Generative AI Developer
 - SAP Certified Associate – Back-End Developer – ABAP Cloud
 
-**Contact**
+## Contact & Collaboration
 
-[LinkedIn](https://www.linkedin.com/in/ruth-keglevich-14004622) · Open to remote and international roles and projects
+I'm open to research collaborations, open-source initiatives, technical consulting, and challenging projects involving software architecture, artificial intelligence, and enterprise systems.
+
+[Personal Portfolio](https://ruthkb.github.io/ruthkb-minimal/) · [LinkedIn](https://www.linkedin.com/in/ruth-keglevich-14004622)
