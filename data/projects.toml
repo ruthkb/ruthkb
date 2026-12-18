@@ -1,0 +1,82 @@
+# Everything the README lists. Edit this file (not README.md), then run
+#   python scripts/generate_readme.py            # offline
+#   python scripts/generate_readme.py --github   # also fetch language / last push
+# The weekly workflow runs the second form and commits only if README.md changed.
+
+[links]
+portfolio = "https://ruthkb.github.io/ruthkb-minimal/"
+research = "https://ruthkb.github.io/ruthkb-minimal/pt/research/"
+work = "https://ruthkb.github.io/ruthkb-minimal/pt/work/"
+linkedin = "https://www.linkedin.com/in/ruth-keglevich-14004622"
+
+# ── Research & Experiments ────────────────────────────────────────────────
+# `gallery` = tile in the animated gallery; `then` / `now` = the comparison on
+# the same data, as shown on the portfolio's research page.
+
+[[research]]
+repo = "pet-action-recognition"
+focus = "Domestic animal action recognition: classical spatiotemporal feature extraction with SURF (2013) vs. modern zero-shot vision-language models."
+title = "Action recognition in pets"
+year = "2013"
+gallery = "assets/research/pet-recognition.gif"
+alt = "The recovered 2013 code replaying its decisions on a cat video: true action next to the predicted one"
+page = "research/pet-action-recognition/"
+then = "54% · 2013 code"
+now = "78% · SigLIP 2 zero-shot"
+same = "same clips"
+
+[[research]]
+repo = "libras-action-recognition"
+focus = "Brazilian Sign Language recognition, based on my 2015 UFMG thesis: hand trajectories and SVM vs. MediaPipe landmarks and temporal modeling."
+title = "Translating Brazilian Sign Language"
+year = "2015"
+gallery = "assets/research/libras-comparison.gif"
+alt = "Side by side: the 2015 prototype tracking hand trajectories, and the 2026 pipeline reading hand landmarks"
+page = "research/libras-action-recognition/"
+demo = "research/libras-action-recognition/live/"
+then = "89.2% · 2015 as published"
+now = "94.8% · landmarks + GRU"
+same = "try it on your webcam"
+
+[[research]]
+repo = "slashdot-zoo-signs"
+focus = "Relationship prediction in signed social networks: sequence alignment and classical classifiers (2014) vs. balance-theory triads and signed graph neural networks."
+title = "Friend or foe in a social network"
+year = "2014"
+gallery = "assets/research/signed-network.svg"
+alt = "A neighbourhood of the Slashdot Zoo signed network drawing itself: friend links in teal, foe links dashed in amber"
+page = "research/slashdot-zoo-signs/"
+then = "AUC 0.72 · 2014 models"
+now = "AUC 0.918 · triads + signed GCN"
+same = "foe links, same split"
+
+[[research]]
+repo = "art-movement-recognition"
+focus = "Art movement classification and colour through art history: colour and texture descriptors with an SVM ensemble (2015) vs. a SigLIP 2 linear probe, plus the 2015 colour streamgraph."
+title = "Colour and style in art history"
+year = "2015"
+gallery = "assets/research/art-history.gif"
+alt = "The 2015 scatterplot of painting thumbnails, then the streamgraph of colour through art history drawing in"
+page = "research/art-movement-recognition/"
+demo = "research/art-movement-recognition/colour/streamgraph-2015/"
+then = "37.4% · 2015 method"
+now = "78.9% · SigLIP 2 probe"
+same = "same 18-movement split"
+
+# ── Open-Source Tools & Engineering ───────────────────────────────────────
+
+[[tools]]
+repo = "sap-cap-agent-harness"
+description = "Domain-specific rules, skills, and spec-driven workflows for AI-assisted SAP CAP and SAPUI5 development."
+
+[[tools]]
+repo = "mcp-sap-odata"
+description = "A minimal, secure-by-default MCP server that enables AI agents to explore and query SAP OData V2/V4 services."
+
+[[tools]]
+repo = "sap-ai-evals-starter"
+description = "An evaluation framework for AI-powered SAP document field extraction, including regression baselines and offline CI execution."
+
+[[tools]]
+repo = "sap-notes-api"
+description = "A REST API providing SAP Notes content, attachments, and prerequisite trees to support AI-assisted SAP Note implementation."

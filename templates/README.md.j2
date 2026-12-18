@@ -1,0 +1,98 @@
+{#- Source of README.md. Edit this and data/projects.toml, then run
+    python scripts/generate_readme.py -#}
+<!-- Generated from templates/README.md.j2 and data/projects.toml by scripts/generate_readme.py. Edit those, not this file. -->
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
+  <img alt="Ruth Keglevich: software architect and independent researcher" src="assets/banner-light.svg" width="100%">
+</picture>
+
+# Hi, I'm Ruth
+
+**Software Architect · Independent Researcher · SAP BTP & Business AI Solution Architect**
+
+Computer Vision · Machine Learning · AI Agents · Software Engineering
+
+Belo Horizonte, Brazil (UTC-3)
+
+I'm a software architect and independent researcher with over 20 years of experience in software development, including 18+ years in the SAP ecosystem. My interests span computer vision, machine learning, artificial intelligence, software architecture, and the application of AI to complex systems.
+
+Over the past two decades, my code and projects have been distributed across private and corporate repositories, as well as multiple GitHub accounts. I'm now gradually consolidating my research, personal projects, and open-source work here.
+
+[Personal Portfolio]({{ links.portfolio }}) · [Research]({{ links.research }}) · [Professional Work]({{ links.work }}) · [LinkedIn]({{ links.linkedin }})
+
+## Research & Experiments
+
+My research interests include computer vision, action recognition, machine learning, network analysis, and artificial intelligence.
+
+Part of my current work involves recovering, reproducing, and modernizing academic research originally initiated at the Federal University of Minas Gerais (UFMG), comparing the original methodologies with contemporary computational approaches.
+
+I'm particularly interested in experimental evaluation, reproducibility, and understanding not only whether newer approaches perform better, but also why, under which conditions, and with what trade-offs.
+
+<table>
+{%- for row in research | batch(2) %}
+  <tr>
+{%- for p in row %}
+    <td width="50%" valign="top">
+      <a href="{{ links.portfolio ~ p.page }}"><img src="{{ p.gallery }}" alt="{{ p.alt }}" width="100%"></a>
+      <br><b><a href="https://github.com/{{ owner }}/{{ p.repo }}">{{ p.title }}</a></b> <sub>· {{ p.year }}</sub>
+      <br><sub><b>then</b> {{ p.then }} &nbsp;→&nbsp; <b>now</b> {{ p.now }} <i>({{ p.same }})</i></sub>
+      <br><sub><a href="https://github.com/{{ owner }}/{{ p.repo }}">Code</a> · <a href="{{ links.portfolio ~ p.page }}">Project page</a>{% if p.demo %} · <a href="{{ links.portfolio ~ p.demo }}">{{ "Live demo" if "live" in p.demo else "Interactive chart" }}</a>{% endif %}{% if p.meta %} · {{ p.meta }}{% endif %}</sub>
+    </td>
+{%- endfor %}
+  </tr>
+{%- endfor %}
+</table>
+
+| Project | Research focus |
+|---|---|
+{%- for p in research %}
+| [{{ p.repo }}](https://github.com/{{ owner }}/{{ p.repo }}) | {{ p.focus }} |
+{%- endfor %}
+
+[Explore research, methodology, results, and interactive demonstrations]({{ links.research }})
+
+## Open-Source Tools & Engineering
+
+I develop tools, frameworks, and experimental architectures to improve software engineering workflows and enable reliable AI integration with enterprise systems.
+
+My current focus includes agent harnesses, Model Context Protocol (MCP), spec-driven development, AI evaluation, observability, and ERP integration.
+
+| Project | Description |
+|---|---|
+{%- for p in tools %}
+| [{{ p.repo }}](https://github.com/{{ owner }}/{{ p.repo }}) | {{ p.description }} |
+{%- endfor %}
+
+Most of my enterprise development takes place in private corporate repositories. The tools published here are independently developed, reusable implementations designed for broader application.
+
+## Professional Background
+
+I design and deliver enterprise software architectures, extensions, integrations, and AI-powered solutions, combining hands-on engineering with technical leadership, from pre-sales to production delivery.
+
+**Core areas:**
+
+- **Software Architecture:** distributed systems, enterprise integration, scalable applications, and API design.
+- **Applied AI:** agent orchestration, MCP, agent harnesses, spec-driven development, and AI-powered business processes.
+- **AI Evaluation & Observability:** golden datasets, regression baselines, accuracy metrics, and production monitoring.
+- **SAP BTP & Clean Core:** SAP CAP, SAPUI5/Fiori, ABAP Cloud (RAP), SAP Integration Suite, SAP HANA Cloud, SAP AI Core, and Generative AI Hub.
+
+## Publications, Talks & Awards
+
+- **2013 — Research Paper:** [Action Recognition Applied to Monitor Domestic Animals](https://homepages.dcc.ufmg.br/~william/papers/paper_2013_WVC_action.pdf), Workshop de Visão Computacional.
+- **2024 — Winner:** SAP Hack2Build.
+- **2025 — Speaker:** SAP BTP Experience.
+  - *Unlock SAP S/4HANA Cloud extensibility with SAP Build*
+  - *Artificial Intelligence that creates real-world results*
+
+## Certifications
+
+- SAP Certified Associate – SAP Generative AI Developer
+- SAP Certified Associate – Back-End Developer – ABAP Cloud
+
+## Contact & Collaboration
+
+I'm open to research collaborations, open-source initiatives, technical consulting, and challenging projects involving software architecture, artificial intelligence, and enterprise systems.
+
+[Personal Portfolio]({{ links.portfolio }}) · [LinkedIn]({{ links.linkedin }})
