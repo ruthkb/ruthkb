@@ -51,20 +51,26 @@ I'm particularly interested in experimental evaluation, reproducibility, and und
       <br><sub><a href="https://github.com/ruthkb/slashdot-zoo-signs">Code</a> · <a href="https://ruthkb.github.io/ruthkb-minimal/research/slashdot-zoo-signs/">Project page</a> · Python · updated Dec 2026</sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://ruthkb.github.io/ruthkb-minimal/research/art-movement-recognition/"><img src="assets/research/art-history.gif" alt="The 2015 scatterplot of painting thumbnails, then the streamgraph of colour through art history drawing in" width="100%"></a>
-      <br><b><a href="https://github.com/ruthkb/art-movement-recognition">Colour and style in art history</a></b> <sub>· 2015</sub>
-      <br><sub><b>then</b> 37.4% · 2015 method &nbsp;→&nbsp; <b>now</b> 78.9% · SigLIP 2 probe <i>(same 18-movement split)</i></sub>
-      <br><sub><a href="https://github.com/ruthkb/art-movement-recognition">Code</a> · <a href="https://ruthkb.github.io/ruthkb-minimal/research/art-movement-recognition/">Project page</a> · <a href="https://ruthkb.github.io/ruthkb-minimal/research/art-movement-recognition/colour/streamgraph-2015/">Interactive chart</a> · Python · updated Dec 2026</sub>
+      <a href="https://ruthkb.github.io/ruthkb-minimal/research/art-movement-recognition/"><img src="assets/research/art-galaxy.gif" alt="The Galaxy room of the Atlas: 92,378 works, each a dot in its mean colour, moving from an arrangement by colour to one by SigLIP 2 and back" width="100%"></a>
+      <br><b><a href="https://github.com/ruthkb/art-movement-recognition">Measuring painting through history</a></b> <sub>· 2015</sub>
+      <br><sub><b>then</b> 38,833 images · 2015 &nbsp;→&nbsp; <b>now</b> 92,378 works · 2026 <i>(the same 29 movements)</i></sub>
+      <br><sub><a href="https://github.com/ruthkb/art-movement-recognition">Code</a> · <a href="https://ruthkb.github.io/ruthkb-minimal/research/art-movement-recognition/">Project page</a> · <a href="https://ruthkb.github.io/ruthkb-minimal/research/art-movement-recognition/atlas/?lang=en&ground=light">Atlas</a> · Python · updated Dec 2026</sub>
     </td>
   </tr>
 </table>
+
+<a href="https://ruthkb.github.io/ruthkb-minimal/research/art-movement-recognition/"><img src="assets/research/art-atlas.gif" alt="Left, the 2015 streamgraph of 29 movements, its colours falling into place; right, a turning cloud of the colours of painting, 25 years at a time, from 1425 to 2013" width="100%"></a>
+
+**An atlas of colour in 92,000 works.** The 2015 streamgraph of 29 movements stands beside six centuries of colour, 25 years at a time. The Atlas opens the same 29 movements of 2015 in five rooms (Cloud, Galaxy, Harmony, Origin and Elements), and each room answers a question that a mean colour cannot.
+
+**[Explore the atlas →](https://ruthkb.github.io/ruthkb-minimal/research/art-movement-recognition/atlas/?lang=en&ground=light)** · [Read the project](https://ruthkb.github.io/ruthkb-minimal/research/art-movement-recognition/)
 
 | Project | Research focus |
 |---|---|
 | [pet-action-recognition](https://github.com/ruthkb/pet-action-recognition) | Domestic animal action recognition: classical spatiotemporal feature extraction with SURF (2013) vs. modern zero-shot vision-language models. |
 | [libras-action-recognition](https://github.com/ruthkb/libras-action-recognition) | Brazilian Sign Language recognition, based on my 2015 UFMG thesis: hand trajectories and SVM vs. MediaPipe landmarks and temporal modeling. |
 | [slashdot-zoo-signs](https://github.com/ruthkb/slashdot-zoo-signs) | Relationship prediction in signed social networks: sequence alignment and classical classifiers (2014) vs. balance-theory triads and signed graph neural networks. |
-| [art-movement-recognition](https://github.com/ruthkb/art-movement-recognition) | Art movement classification and colour through art history: colour and texture descriptors with an SVM ensemble (2015) vs. a SigLIP 2 linear probe, plus the 2015 colour streamgraph. |
+| [art-movement-recognition](https://github.com/ruthkb/art-movement-recognition) | Colour, texture and style in painting through history: a 2015 art-movement classifier (colour and texture descriptors, SVM ensemble) and colour streamgraph, grown into 92,378 works measured in OKLab and with SigLIP 2, explored in an interactive atlas. |
 
 [Explore research, methodology, results, and interactive demonstrations](https://ruthkb.github.io/ruthkb-minimal/pt/research/)
 
