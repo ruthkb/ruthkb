@@ -69,6 +69,7 @@ same = "the same 29 movements"
 # page's "2026 · the atlas" section.
 [feature]
 gallery = "assets/research/art-atlas.gif"
+gallery_dark = "assets/research/art-atlas-dark.gif"  # shown to readers in dark mode
 alt = "Left, the 2015 streamgraph of 29 movements, its colours falling into place; right, a turning cloud of the colours of painting, 25 years at a time, from 1425 to 2013"
 title = "An atlas of colour in 92,000 works"
 lead = "The 2015 streamgraph of 29 movements stands beside six centuries of colour, 25 years at a time."

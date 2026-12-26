@@ -10,7 +10,15 @@
 //        --out frames/ --seconds 20 --fps 10
 //
 // The clip runs from the top of the first element matching --from to the
-// bottom of the last element matching --to, across the parent they share.
+// lowest bottom of the elements matching --to, across the parent they share,
+// plus --pad ("top right bottom left", in CSS pixels) of page around it.
+//
+// --theme dark switches a page that has no full dark mode of its own, at
+// capture time only: it sets the site's data-theme="dark", paints the page
+// background --bg, recolours canvas strokes that start with --remap-from to
+// --remap-to (lines drawn in a fixed dark grey), and gives every canvas fill
+// inside --outline a thin light edge, so near-black shapes stay visible. The
+// fill colours themselves are never changed.
 
 import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync, existsSync, rmSync } from "node:fs";
@@ -31,7 +39,15 @@ const { values: a } = parseArgs({
     scheme: { type: "string", default: "light" },
     settle: { type: "string", default: "2500" }, // ms of real time for fonts/data
     browser: { type: "string" },
-    hide: { type: "string", default: "" }, // extra CSS selectors to hide
+    hide: { type: "string", default: "" }, // extra CSS selectors to remove
+    conceal: { type: "string", default: "" }, // selectors to make invisible, keeping their space
+    pad: { type: "string", default: "0 0 0 0" },
+    theme: { type: "string", default: "" }, // "dark" to force a dark page
+    bg: { type: "string", default: "#2b3235" },
+    "remap-from": { type: "string", default: "rgb(20 28 32" },
+    "remap-to": { type: "string", default: "rgb(214 222 224" },
+    outline: { type: "string", default: "" }, // selector of canvases whose fills get an edge
+    "outline-colour": { type: "string", default: "rgb(214 222 224 / .3)" },
   },
 });
 for (const k of ["url", "from", "to", "out"]) if (!a[k]) throw new Error(`--${k} is required`);
@@ -53,7 +69,8 @@ const W = +a.width, H = +a.height, fps = +a.fps, frames = Math.round(+a.seconds 
 const proc = spawn(exe, [
   "--headless=new", `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`,
   `--window-size=${W},${H}`, "--hide-scrollbars", "--mute-audio",
-  "--no-first-run", "--no-default-browser-check", "about:blank",
+  "--no-first-run", "--no-default-browser-check", "--disable-crash-reporter", "--disable-breakpad",
+  "about:blank",
 ], { stdio: "ignore" });
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -126,9 +143,35 @@ const CLOCK = `(() => {
   };
 })();`;
 
+const dark = a.theme === "dark";
+// Patches for --theme dark, installed before any page script draws.
+const DARK = `(() => {
+  const P = CanvasRenderingContext2D.prototype;
+  const d = Object.getOwnPropertyDescriptor(P, "strokeStyle");
+  const from = ${JSON.stringify(a["remap-from"])}, to = ${JSON.stringify(a["remap-to"])};
+  Object.defineProperty(P, "strokeStyle", {
+    configurable: true,
+    get() { return d.get.call(this); },
+    set(v) { d.set.call(this, typeof v === "string" && v.startsWith(from) ? to + v.slice(from.length) : v); },
+  });
+  const sel = ${JSON.stringify(a.outline)}, edge = ${JSON.stringify(a["outline-colour"])};
+  if (!sel) return;
+  const fill = P.fill;
+  P.fill = function (...args) {
+    fill.apply(this, args);
+    if (!this.canvas.closest || !this.canvas.closest(sel)) return;
+    this.save();
+    d.set.call(this, edge);
+    this.lineWidth = 0.7;
+    args[0] instanceof Path2D ? this.stroke(args[0]) : this.stroke();
+    this.restore();
+  };
+})();`;
+
 try {
   await send("Page.enable");
   await send("Page.addScriptToEvaluateOnNewDocument", { source: CLOCK });
+  if (dark) await send("Page.addScriptToEvaluateOnNewDocument", { source: DARK });
   // Load with a one-pixel-high viewport: animations that play only while on
   // screen wait, so they all start at t = 0 of the capture.
   await send("Emulation.setDeviceMetricsOverride", { width: W, height: 1, deviceScaleFactor: 1, mobile: false });
@@ -138,10 +181,15 @@ try {
   await loaded;
   await sleep(+a.settle);
   const hide = ["aside[aria-label]", ".consent", ".site-header", a.hide].filter(Boolean).join(",");
+  const css = `${hide}{display:none!important}` +
+    (a.conceal ? `${a.conceal}{visibility:hidden!important}` : "") + (dark
+    ? `body{--bg:${a.bg}!important;background:${a.bg}!important}html{background:${a.bg}!important}`
+    : "");
   await send("Runtime.evaluate", { expression: `(() => {
     window.__clock.stop();
+    ${dark ? 'document.documentElement.dataset.theme = "dark";' : ""}
     const s = document.createElement("style");
-    s.textContent = ${JSON.stringify(`${hide}{display:none!important}`)};
+    s.textContent = ${JSON.stringify(css)};
     document.head.append(s);
   })()` });
   await send("Emulation.setDeviceMetricsOverride", { width: W, height: H, deviceScaleFactor: 1, mobile: false });
@@ -150,10 +198,14 @@ try {
     returnByValue: true,
     expression: `(() => {
       const f = document.querySelector(${JSON.stringify(a.from)});
-      const t = [...document.querySelectorAll(${JSON.stringify(a.to)})].pop();
-      const p = f.parentElement.closest("*:has(" + ${JSON.stringify(a.to)} + ")") || document.body;
-      const pr = p.getBoundingClientRect(), fr = f.getBoundingClientRect(), tr = t.getBoundingClientRect();
-      return { x: pr.left + scrollX, y: fr.top + scrollY, width: pr.width, height: tr.bottom - fr.top };
+      const ts = [...document.querySelectorAll(${JSON.stringify(a.to)})];
+      let p = f.parentElement;
+      while (p.parentElement && !ts.every((t) => p.contains(t))) p = p.parentElement;
+      const pr = p.getBoundingClientRect(), fr = f.getBoundingClientRect();
+      const bottom = Math.max(...ts.map((t) => t.getBoundingClientRect().bottom));
+      const [pt, pr_, pb, pl] = ${JSON.stringify(a.pad)}.trim().split(" ").filter(Boolean).map(Number);
+      return { x: pr.left + scrollX - pl, y: fr.top + scrollY - pt,
+               width: pr.width + pl + pr_, height: bottom - fr.top + pt + pb };
     })()`,
   });
   const clip = { ...result.value, scale: 1 };
@@ -171,7 +223,12 @@ try {
 } finally {
   try { await send("Browser.close"); } catch {}
   ws.close();
-  proc.kill();
-  await sleep(500);
-  rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
+  const exited = new Promise((r) => (proc.exitCode !== null ? r() : proc.once("exit", r)));
+  // On Windows kill() stops only the main process; end the whole tree.
+  if (process.platform === "win32") spawn("taskkill", ["/pid", String(proc.pid), "/T", "/F"], { stdio: "ignore" });
+  else proc.kill();
+  await Promise.race([exited, sleep(5000)]);
+  // The browser can hold files a moment after it exits; the frames are safe either way.
+  try { rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 }); }
+  catch { console.warn(`could not remove ${profile}; delete it later`); }
 }

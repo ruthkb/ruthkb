@@ -59,7 +59,13 @@ I'm particularly interested in experimental evaluation, reproducibility, and und
   </tr>
 </table>
 
-<a href="https://ruthkb.github.io/ruthkb-minimal/research/art-movement-recognition/"><img src="assets/research/art-atlas.gif" alt="Left, the 2015 streamgraph of 29 movements, its colours falling into place; right, a turning cloud of the colours of painting, 25 years at a time, from 1425 to 2013" width="100%"></a>
+<a href="https://ruthkb.github.io/ruthkb-minimal/research/art-movement-recognition/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/research/art-atlas-dark.gif">
+    <source media="(prefers-color-scheme: light)" srcset="assets/research/art-atlas.gif">
+    <img src="assets/research/art-atlas.gif" alt="Left, the 2015 streamgraph of 29 movements, its colours falling into place; right, a turning cloud of the colours of painting, 25 years at a time, from 1425 to 2013" width="100%">
+  </picture>
+</a>
 
 **An atlas of colour in 92,000 works.** The 2015 streamgraph of 29 movements stands beside six centuries of colour, 25 years at a time. The Atlas opens the same 29 movements of 2015 in five rooms (Cloud, Galaxy, Harmony, Origin and Elements), and each room answers a question that a mean colour cannot.
 

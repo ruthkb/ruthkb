@@ -122,22 +122,35 @@ def atlas(site: Path, tmp: Path, url: str | None) -> None:
             [sys.executable, "-m", "http.server", str(port), "--bind", "127.0.0.1"],
             cwd=site, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         url = f"http://127.0.0.1:{port}/research/art-movement-recognition/"
-    frames, cycle, fps = tmp / "atlas-frames", 29.3, 10
+    cycle, fps = 29.3, 10
+    common = ["--from", ".top-pair .top-head", "--to", ".top-stream, .top-years",
+              "--seconds", str(cycle), "--fps", str(fps), "--width", "1440", "--height", "1300",
+              # page around the pair, so labels and the last lines are not on the edge
+              "--pad", "18 28 22 28",
+              # the controls under the charts: invisible, but keeping their space
+              "--conceal", ".top-pair .top-readout, .top-pair .top-bar, .top-pair .top-links"]
+    # The page has no dark mode for its canvases. The dark take switches the
+    # site's own dark theme on at capture time, on a mid-dark #2b3235 so the
+    # near-black bands and dots stay visible, and turns the fixed dark grey of
+    # the cloud's frame and dot rims light. The painting colours are untouched.
+    # name: (capture options, palette size). The dark take has more mid-tones
+    # to spend colours on, so it gets a smaller palette to stay near 5 MB.
+    themes = {"art-atlas.gif": ([], 128),
+              "art-atlas-dark.gif": (["--theme", "dark", "--bg", "#2b3235"], 96)}
     try:
-        subprocess.run(
-            ["node", str(ROOT / "scripts" / "capture_page.mjs"), "--url", url,
-             "--from", ".top-pair .top-head", "--to", ".top-years", "--out", str(frames),
-             "--seconds", str(cycle), "--fps", str(fps), "--width", "1440", "--height", "1300"],
-            check=True)
+        for name, (extra, colours) in themes.items():
+            frames = tmp / f"frames-{name}"
+            subprocess.run(["node", str(ROOT / "scripts" / "capture_page.mjs"), "--url", url,
+                            "--out", str(frames), *common, *extra], check=True)
+            mp4 = tmp / f"{name}.mp4"
+            ffmpeg("-framerate", str(fps), "-i", str(frames / "f%04d.png"), "-filter_complex",
+                   f"[0:v]scale=720:-2:flags=lanczos,format=yuv444p,{seamless(cycle, 0.6)}",
+                   "-c:v", "libx264", "-crf", "12", str(mp4))
+            # 6 fps keeps the 29 s loop near 5 MB; the cloud turns slowly enough for it.
+            to_gif(mp4, OUT / name, fps=6, colors=colours, dither="bayer:bayer_scale=5")
     finally:
         if server:
             server.terminate()
-    mp4 = tmp / "atlas.mp4"
-    ffmpeg("-framerate", str(fps), "-i", str(frames / "f%04d.png"), "-filter_complex",
-           f"[0:v]scale=720:-2:flags=lanczos,format=yuv444p,{seamless(cycle, 0.6)}",
-           "-c:v", "libx264", "-crf", "12", str(mp4))
-    # 6 fps keeps the 29 s loop near 5 MB; the cloud turns slowly enough for it.
-    to_gif(mp4, OUT / "art-atlas.gif", fps=6, dither="bayer:bayer_scale=5")
 
 
 def main() -> None:

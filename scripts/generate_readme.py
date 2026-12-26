@@ -82,8 +82,9 @@ def main() -> None:
         p.setdefault("demo_label", "Demo")
     data.setdefault("feature", {})
     for p in [*data["research"], data["feature"]]:
-        if p and not (ROOT / p["gallery"]).is_file():
-            raise SystemExit(f"missing asset: {p['gallery']}")
+        for key in ("gallery", "gallery_dark"):
+            if p.get(key) and not (ROOT / p[key]).is_file():
+                raise SystemExit(f"missing asset: {p[key]}")
     if a.github:
         enrich(data["research"])
 
