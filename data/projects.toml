@@ -34,6 +34,7 @@ gallery = "assets/research/libras-comparison.gif"
 alt = "Side by side: the 2015 prototype tracking hand trajectories, and the 2026 pipeline reading hand landmarks"
 page = "research/libras-action-recognition/"
 demo = "research/libras-action-recognition/live/"
+demo_label = "Live demo"
 then = "89.2% · 2015 as published"
 now = "94.8% · landmarks + GRU"
 same = "try it on your webcam"
@@ -52,16 +53,29 @@ same = "foe links, same split"
 
 [[research]]
 repo = "art-movement-recognition"
-focus = "Art movement classification and colour through art history: colour and texture descriptors with an SVM ensemble (2015) vs. a SigLIP 2 linear probe, plus the 2015 colour streamgraph."
-title = "Colour and style in art history"
+focus = "Colour, texture and style in painting through history: a 2015 art-movement classifier (colour and texture descriptors, SVM ensemble) and colour streamgraph, grown into 92,378 works measured in OKLab and with SigLIP 2, explored in an interactive atlas."
+title = "Measuring painting through history"
 year = "2015"
-gallery = "assets/research/art-history.gif"
-alt = "The 2015 scatterplot of painting thumbnails, then the streamgraph of colour through art history drawing in"
+gallery = "assets/research/art-galaxy.gif"
+alt = "The Galaxy room of the Atlas: 92,378 works, each a dot in its mean colour, moving from an arrangement by colour to one by SigLIP 2 and back"
 page = "research/art-movement-recognition/"
-demo = "research/art-movement-recognition/colour/streamgraph-2015/"
-then = "37.4% · 2015 method"
-now = "78.9% · SigLIP 2 probe"
-same = "same 18-movement split"
+demo = "research/art-movement-recognition/atlas/?lang=en&ground=light"
+demo_label = "Atlas"
+then = "38,833 images · 2015"
+now = "92,378 works · 2026"
+same = "the same 29 movements"
+
+# Wide feature under the gallery. Name, text and rooms come from the art
+# page's "2026 · the atlas" section.
+[feature]
+gallery = "assets/research/art-atlas.gif"
+gallery_dark = "assets/research/art-atlas-dark.gif"  # shown to readers in dark mode
+alt = "Left, the 2015 streamgraph of 29 movements, its colours falling into place; right, a turning cloud of the colours of painting, 25 years at a time, from 1425 to 2013"
+title = "An atlas of colour in 92,000 works"
+lead = "The 2015 streamgraph of 29 movements stands beside six centuries of colour, 25 years at a time."
+text = "The Atlas opens the same 29 movements of 2015 in five rooms (Cloud, Galaxy, Harmony, Origin and Elements), and each room answers a question that a mean colour cannot."
+page = "research/art-movement-recognition/"
+atlas = "research/art-movement-recognition/atlas/?lang=en&ground=light"
 
 # ── Open-Source Tools & Engineering ───────────────────────────────────────
 

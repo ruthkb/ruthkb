@@ -1,10 +1,13 @@
 """Build the research GIFs in ``assets/research/`` from the portfolio's media.
 
-The sources are the videos and figures already published on the portfolio
-site (repo ``ruthkb/ruthkb-minimal``). Every tile is 480x300 so the gallery
-in the README lines up. Needs ffmpeg on PATH.
+The sources are the videos and pages already published on the portfolio
+site (repo ``ruthkb/ruthkb-minimal``). Every gallery tile is 480x300 so the
+grid in the README lines up; ``art-atlas.gif`` is the wide feature below it.
+Needs ffmpeg on PATH; the atlas recording also needs Node 22+ and Edge or
+Chrome. Point --site at a clean checkout (uncommitted work would be recorded).
 
     python scripts/build_assets.py --site ../ruthkb-minimal
+    python scripts/build_assets.py --only galaxy atlas
 
 The signed-network SVG is built by ``scripts/build_signed_network.py``.
 """
@@ -13,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import shutil
+import sys
 import subprocess
 import tempfile
 from pathlib import Path
@@ -78,40 +82,75 @@ def pets(site: Path, tmp: Path) -> None:
     to_gif(mp4, OUT / "pet-recognition.gif", fps=3)
 
 
-def art(site: Path, tmp: Path) -> None:
-    """2015 scatter of paintings, then the colour streamgraph drawing in."""
-    img = site / "assets" / "img" / "art"
-    fps = 10
-    scatter = tmp / "scatter.mp4"
-    stream = tmp / "stream.mp4"
-    mp4 = tmp / "art.mp4"
-    # A: slow zoom into the dark scatterplot of painting thumbnails.
-    ffmpeg("-loop", "1", "-i", str(img / "scatter-2015-dark.webp"), "-vf",
-           f"scale=1440:-2,crop=1440:900:0:(ih-900)/2,"
-           f"zoompan=z='1+0.0035*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
-           f"d=1:s={W}x{H}:fps={fps},format=yuv420p",
-           "-t", "3.5", str(scatter))
-    # B: the streamgraph wipes in left to right, then the hover view (with a
-    # painting tooltip) fades over it.
-    sg_h = round(W * 626 / 1322)
-    pad = f"scale={W}:{sg_h},pad={W}:{H}:0:(oh-ih)/2:white"
-    ffmpeg(
-        "-loop", "1", "-t", "5", "-i", str(img / "streamgraph-2015.webp"),
-        "-loop", "1", "-t", "5", "-i", str(img / "streamgraph-hover-2015.webp"),
-        "-f", "lavfi", "-t", "5", "-i", f"color=white:s={W}x{H}:r={fps}",
-        "-filter_complex",
-        f"[0:v]{pad},fps={fps},format=yuv420p,settb=AVTB[s];"
-        f"[1:v]{pad},fps={fps},format=yuv420p,settb=AVTB[hv];"
-        # a white sheet slides off to the right, uncovering the chart
-        f"[2:v]format=yuv420p,settb=AVTB[cover];"
-        f"[s][cover]overlay=x='min({W},{W}*t/1.8)':y=0:eval=frame[drawn];"
-        f"[drawn][hv]xfade=transition=fade:duration=0.6:offset=3[sb];"
-        f"[sb]format=yuv420p",
-        "-t", "5", str(stream))
-    ffmpeg("-i", str(scatter), "-i", str(stream), "-filter_complex",
-           "[0:v][1:v]xfade=transition=fade:duration=0.6:offset=2.9,format=yuv420p",
-           str(mp4))
-    to_gif(mp4, OUT / "art-history.gif", fps=fps, colors=160)
+def seamless(length: float, fade: float) -> str:
+    """Filter that closes a loop: the clip's end dissolves into its start.
+
+    The output starts `fade` seconds in and ends where it started, so a GIF
+    viewer that jumps from the last frame to the first shows no seam.
+    """
+    return (f"split[a][b];[a][b]xfade=transition=fade:duration={fade}:offset={length - fade},"
+            f"trim={fade}:{length},setpts=PTS-STARTPTS")
+
+
+def galaxy(site: Path, tmp: Path) -> None:
+    """The Atlas's Galaxy room: 92,378 works going from colour to SigLIP 2 and back."""
+    src = site / "assets" / "video" / "art" / "galaxy.mp4"
+    mp4 = tmp / "galaxy.mp4"
+    length = float(subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(src)],
+        check=True, capture_output=True, text=True).stdout)
+    # 432x540 portrait on black: trim 10 px top and bottom, pad the sides black.
+    ffmpeg("-i", str(src), "-filter_complex",
+           f"[0:v]fps=25,scale=-2:320:flags=lanczos,crop=iw:{H},"
+           f"pad={W}:{H}:(ow-iw)/2:0:black,format=yuv444p,{seamless(length, 0.8)}",
+           "-an", "-c:v", "libx264", "-crf", "12", str(mp4))
+    to_gif(mp4, OUT / "art-galaxy.gif", fps=10)
+
+
+def atlas(site: Path, tmp: Path, url: str | None) -> None:
+    """The art page's opening pair, captured live: the 2015 streamgraph whose
+    colours fall into place, beside six centuries of colour, 25 years at a time.
+
+    Both are drawn by the page's JavaScript, so they are recorded from the page
+    itself (scripts/capture_page.mjs, headless Edge/Chrome, Node 22+). One
+    cycle of the six centuries lasts 29.3 s at the page's own pace.
+    """
+    server = None
+    if not url:
+        port = 8700 + (hash(str(tmp)) % 200)
+        server = subprocess.Popen(
+            [sys.executable, "-m", "http.server", str(port), "--bind", "127.0.0.1"],
+            cwd=site, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        url = f"http://127.0.0.1:{port}/research/art-movement-recognition/"
+    cycle, fps = 29.3, 10
+    common = ["--from", ".top-pair .top-head", "--to", ".top-stream, .top-years",
+              "--seconds", str(cycle), "--fps", str(fps), "--width", "1440", "--height", "1300",
+              # page around the pair, so labels and the last lines are not on the edge
+              "--pad", "18 28 22 28",
+              # the controls under the charts: invisible, but keeping their space
+              "--conceal", ".top-pair .top-readout, .top-pair .top-bar, .top-pair .top-links"]
+    # The page has no dark mode for its canvases. The dark take switches the
+    # site's own dark theme on at capture time, on a mid-dark #2b3235 so the
+    # near-black bands and dots stay visible, and turns the fixed dark grey of
+    # the cloud's frame and dot rims light. The painting colours are untouched.
+    # name: (capture options, palette size). The dark take has more mid-tones
+    # to spend colours on, so it gets a smaller palette to stay near 5 MB.
+    themes = {"art-atlas.gif": ([], 128),
+              "art-atlas-dark.gif": (["--theme", "dark", "--bg", "#2b3235"], 96)}
+    try:
+        for name, (extra, colours) in themes.items():
+            frames = tmp / f"frames-{name}"
+            subprocess.run(["node", str(ROOT / "scripts" / "capture_page.mjs"), "--url", url,
+                            "--out", str(frames), *common, *extra], check=True)
+            mp4 = tmp / f"{name}.mp4"
+            ffmpeg("-framerate", str(fps), "-i", str(frames / "f%04d.png"), "-filter_complex",
+                   f"[0:v]scale=720:-2:flags=lanczos,format=yuv444p,{seamless(cycle, 0.6)}",
+                   "-c:v", "libx264", "-crf", "12", str(mp4))
+            # 6 fps keeps the 29 s loop near 5 MB; the cloud turns slowly enough for it.
+            to_gif(mp4, OUT / name, fps=6, colors=colours, dither="bayer:bayer_scale=5")
+    finally:
+        if server:
+            server.terminate()
 
 
 def main() -> None:
@@ -120,6 +159,10 @@ def main() -> None:
                    help="local clone of ruthkb/ruthkb-minimal")
     p.add_argument("--font", default="C:/Windows/Fonts/consola.ttf",
                    help="TTF used for the in-frame labels")
+    p.add_argument("--atlas-url", help="page to record the atlas animation from "
+                   "(default: serve --site locally)")
+    p.add_argument("--only", nargs="+", choices=["libras", "pets", "galaxy", "atlas"],
+                   help="build only these assets")
     a = p.parse_args()
     if not shutil.which("ffmpeg"):
         raise SystemExit("ffmpeg not found on PATH")
@@ -127,9 +170,15 @@ def main() -> None:
     font = font_arg(a.font if Path(a.font).exists() else None)
     with tempfile.TemporaryDirectory() as t:
         tmp = Path(t)
-        libras(a.site, tmp, font)
-        pets(a.site, tmp)
-        art(a.site, tmp)
+        todo = a.only or ["libras", "pets", "galaxy", "atlas"]
+        if "libras" in todo:
+            libras(a.site, tmp, font)
+        if "pets" in todo:
+            pets(a.site, tmp)
+        if "galaxy" in todo:
+            galaxy(a.site, tmp)
+        if "atlas" in todo:
+            atlas(a.site, tmp, a.atlas_url)
     for f in sorted(OUT.glob("*.gif")):
         print(f"{f.name:28s} {f.stat().st_size / 1e6:5.2f} MB")
 

@@ -38,13 +38,27 @@ I'm particularly interested in experimental evaluation, reproducibility, and und
       <a href="{{ links.portfolio ~ p.page }}"><img src="{{ p.gallery }}" alt="{{ p.alt }}" width="100%"></a>
       <br><b><a href="https://github.com/{{ owner }}/{{ p.repo }}">{{ p.title }}</a></b> <sub>· {{ p.year }}</sub>
       <br><sub><b>then</b> {{ p.then }} &nbsp;→&nbsp; <b>now</b> {{ p.now }} <i>({{ p.same }})</i></sub>
-      <br><sub><a href="https://github.com/{{ owner }}/{{ p.repo }}">Code</a> · <a href="{{ links.portfolio ~ p.page }}">Project page</a>{% if p.demo %} · <a href="{{ links.portfolio ~ p.demo }}">{{ "Live demo" if "live" in p.demo else "Interactive chart" }}</a>{% endif %}{% if p.meta %} · {{ p.meta }}{% endif %}</sub>
+      <br><sub><a href="https://github.com/{{ owner }}/{{ p.repo }}">Code</a> · <a href="{{ links.portfolio ~ p.page }}">Project page</a>{% if p.demo %} · <a href="{{ links.portfolio ~ p.demo }}">{{ p.demo_label }}</a>{% endif %}{% if p.meta %} · {{ p.meta }}{% endif %}</sub>
     </td>
 {%- endfor %}
   </tr>
 {%- endfor %}
 </table>
+{% if feature %}
+<a href="{{ links.portfolio ~ feature.page }}">
+{%- if feature.gallery_dark %}
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="{{ feature.gallery_dark }}">
+    <source media="(prefers-color-scheme: light)" srcset="{{ feature.gallery }}">
+    <img src="{{ feature.gallery }}" alt="{{ feature.alt }}" width="100%">
+  </picture>
+{%- else %}<img src="{{ feature.gallery }}" alt="{{ feature.alt }}" width="100%">{% endif %}
+</a>
 
+**{{ feature.title }}.** {{ feature.lead }} {{ feature.text }}
+
+**[Explore the atlas →]({{ links.portfolio ~ feature.atlas }})** · [Read the project]({{ links.portfolio ~ feature.page }})
+{% endif %}
 | Project | Research focus |
 |---|---|
 {%- for p in research %}
